@@ -29,7 +29,6 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { height: 100%; overflow: hidden; user-select: none; }
 
-    /* Wallpaper Mesh */
     .wallpaper {
       background-color: #09090b;
       background-image:
@@ -44,14 +43,13 @@
         linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
     }
 
-    /* Glass Window */
     .os-window {
       position: absolute;
-      background: rgba(24, 24, 27, 0.82);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      background: rgba(24, 24, 27, 0.86);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255,255,255,0.03) inset;
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(255,255,255,0.03) inset;
       transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease;
       transform-origin: center bottom;
     }
@@ -65,63 +63,67 @@
       cursor: grabbing;
     }
 
-    /* Mobile responsive window override */
     @media (max-width: 639px) {
       .os-window {
-        left: 12px !important;
-        right: 12px !important;
-        top: 48px !important;
+        left: 10px !important;
+        right: 10px !important;
+        top: 44px !important;
         width: auto !important;
-        max-height: calc(100dvh - 135px);
+        max-height: calc(100dvh - 125px);
       }
     }
 
-    /* Custom Scrollbar */
-    .custom-scroll::-webkit-scrollbar { width: 5px; }
+    .custom-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
     .custom-scroll::-webkit-scrollbar-track { background: transparent; }
-    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 99px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.16); border-radius: 99px; }
 
-    /* Bubble Wrap */
-    .bubble {
-      aspect-ratio: 1 / 1;
-      border-radius: 9999px;
-      background:
-        radial-gradient(circle at 32% 28%, rgba(255,255,255,.85) 0 7%, rgba(255,255,255,0) 22%),
-        radial-gradient(circle at 50% 55%, rgba(167,139,250,.55), rgba(99,102,241,.35) 60%, rgba(56,189,248,.25) 100%);
-      box-shadow: inset 0 -3px 6px rgba(0,0,0,.35), inset 0 2px 4px rgba(255,255,255,.25), 0 2px 5px rgba(0,0,0,.45);
-      transition: transform .12s ease;
-    }
-    .bubble:active:not(.popped) { transform: scale(.9); }
-    .bubble.popped {
-      transform: scale(.62);
-      background: radial-gradient(circle, rgba(0,0,0,.55), rgba(39,39,42,.7));
-      box-shadow: inset 0 2px 5px rgba(0,0,0,.8);
-      cursor: default;
-    }
-
-    /* Dock Hover */
     .dock-item { transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1); }
     .dock-item:hover { transform: translateY(-6px) scale(1.12); }
     .dock-item:active { transform: scale(0.95); }
 
     @keyframes spinSlow { to { transform: rotate(360deg); } }
     .gear-spin { animation: spinSlow 8s linear infinite; }
+
+    /* Game Specific Styles */
+    .mem-card {
+      aspect-ratio: 1 / 1;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+    .mem-card.flipped {
+      background: rgba(139, 92, 246, 0.25);
+      border-color: rgba(167, 139, 250, 0.6);
+      transform: rotateY(180deg);
+    }
+    .mem-card.flipped span { transform: rotateY(-180deg); display: inline-block; }
+    .mem-card.matched {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: rgba(52, 211, 153, 0.6);
+    }
+
+    .tile-2048 {
+      aspect-ratio: 1 / 1;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      border-radius: 0.65rem;
+      transition: all 0.12s ease;
+    }
   </style>
 </head>
 
 <body class="wallpaper grid-bg text-zinc-100 font-sans antialiased flex flex-col justify-between">
 
   <!-- ================= TOP MENU BAR ================= -->
-  <header class="h-8 px-4 bg-black/50 backdrop-blur-md border-b border-white/10 flex items-center justify-between text-xs z-50 shrink-0">
+  <header class="h-8 px-4 bg-black/55 backdrop-blur-md border-b border-white/10 flex items-center justify-between text-xs z-50 shrink-0">
     <div class="flex items-center gap-3">
       <span class="font-extrabold tracking-tight bg-gradient-to-r from-violet-400 to-fuchsia-400 bg-clip-text text-transparent flex items-center gap-1.5">
         <span class="w-2 h-2 rounded-full bg-violet-400 inline-block"></span>
-        RabbiOS <span class="text-[10px] font-mono text-zinc-500 font-normal">v2.6</span>
+        RabbiOS <span class="text-[10px] font-mono text-zinc-500 font-normal">v3.0</span>
       </span>
       <span class="hidden sm:inline text-zinc-500">|</span>
       <span class="hidden sm:inline-flex items-center gap-1.5 text-amber-300/90 font-medium">
         <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span>
-        System Refactoring in Progress
+        Portfolio Under Maintenance
       </span>
     </div>
 
@@ -135,28 +137,28 @@
   </header>
 
   <!-- ================= DESKTOP AREA ================= -->
-  <main id="desktop" class="relative flex-1 w-full overflow-hidden p-4 sm:p-6">
+  <main id="desktop" class="relative flex-1 w-full overflow-hidden p-3 sm:p-6">
 
-    <!-- Desktop Shortcuts (Left Side) -->
-    <div class="flex sm:flex-col gap-4 sm:gap-5 w-fit z-10 relative">
-      <button onclick="openWin('win-notice')" class="group flex flex-col items-center gap-1.5 w-20 p-2 rounded-xl hover:bg-white/10 transition text-center">
+    <!-- Desktop Shortcuts -->
+    <div class="flex sm:flex-col gap-3 sm:gap-4 w-fit z-10 relative">
+      <button onclick="openWin('win-notice')" class="group flex flex-col items-center gap-1 w-20 p-2 rounded-xl hover:bg-white/10 transition text-center">
         <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-violet-500 to-fuchsia-600 grid place-items-center text-2xl shadow-lg shadow-violet-950/60 group-hover:scale-105 transition">📝</div>
         <span class="text-[11px] font-medium text-zinc-200 drop-shadow">Notice.txt</span>
       </button>
 
-      <button onclick="openWin('win-terminal')" class="group flex flex-col items-center gap-1.5 w-20 p-2 rounded-xl hover:bg-white/10 transition text-center">
+      <button onclick="openWin('win-terminal')" class="group flex flex-col items-center gap-1 w-20 p-2 rounded-xl hover:bg-white/10 transition text-center">
         <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-zinc-800 to-zinc-950 border border-white/15 grid place-items-center text-xl font-mono text-emerald-400 shadow-lg group-hover:scale-105 transition">&gt;_</div>
         <span class="text-[11px] font-medium text-zinc-200 drop-shadow">Terminal</span>
       </button>
 
-      <button onclick="openWin('win-contact')" class="group flex flex-col items-center gap-1.5 w-20 p-2 rounded-xl hover:bg-white/10 transition text-center">
+      <button onclick="openWin('win-contact')" class="group flex flex-col items-center gap-1 w-20 p-2 rounded-xl hover:bg-white/10 transition text-center">
         <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 grid place-items-center text-2xl shadow-lg shadow-emerald-950/60 group-hover:scale-105 transition">💬</div>
         <span class="text-[11px] font-medium text-zinc-200 drop-shadow">Contact.app</span>
       </button>
 
-      <button onclick="openWin('win-game')" class="group flex flex-col items-center gap-1.5 w-20 p-2 rounded-xl hover:bg-white/10 transition text-center">
-        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 grid place-items-center text-2xl shadow-lg shadow-indigo-950/60 group-hover:scale-105 transition">🫧</div>
-        <span class="text-[11px] font-medium text-zinc-200 drop-shadow">BubblePop</span>
+      <button onclick="openWin('win-arcade')" class="group flex flex-col items-center gap-1 w-20 p-2 rounded-xl hover:bg-white/10 transition text-center">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 via-orange-500 to-rose-600 grid place-items-center text-2xl shadow-lg shadow-orange-950/60 group-hover:scale-105 transition">🎮</div>
+        <span class="text-[11px] font-medium text-zinc-200 drop-shadow">Arcade (9)</span>
       </button>
     </div>
 
@@ -190,10 +192,9 @@
         </div>
 
         <p class="text-sm text-zinc-300 leading-relaxed">
-          Hi, I'm <strong class="text-white">Rabbi</strong>. My portfolio is currently undergoing a complete rebuild — cleaner UI, new web & Android projects, and browser-based utility tools. Nothing is broken, just polishing every pixel. 😅
+          Hi, I'm <strong class="text-white">Rabbi</strong>. My portfolio is getting a complete rebuild — cleaner UI, fresh web & Android projects, and browser-based utility tools. Nothing is broken, just being a perfectionist. 😅
         </p>
 
-        <!-- Progress Box -->
         <div class="rounded-xl bg-black/40 border border-white/10 p-3.5 space-y-2">
           <div class="flex justify-between text-xs font-mono">
             <span class="text-zinc-400">Build Progress</span>
@@ -210,18 +211,18 @@
         </div>
 
         <div class="flex gap-2 pt-1">
-          <button onclick="openWin('win-contact')" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:brightness-110 text-xs font-bold text-white transition">
-            Contact Me 💬
+          <button onclick="openWin('win-arcade')" class="flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-rose-600 hover:brightness-110 text-xs font-bold text-white transition">
+            Play 9 Mini Games 🎮
           </button>
-          <button onclick="openWin('win-terminal')" class="py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-zinc-200 transition font-mono">
-            &gt;_ Terminal
+          <button onclick="openWin('win-contact')" class="py-2.5 px-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-zinc-200 transition">
+            Contact 💬
           </button>
         </div>
       </div>
     </section>
 
     <!-- ================= WINDOW 2: TERMINAL ================= -->
-    <section id="win-terminal" class="os-window closed rounded-2xl overflow-hidden flex flex-col" style="width: 460px; top: 90px; left: calc(50% - 170px); z-index: 21;">
+    <section id="win-terminal" class="os-window closed rounded-2xl overflow-hidden flex flex-col" style="width: 460px; top: 85px; left: calc(50% - 170px); z-index: 21;">
       <div class="win-header h-10 px-3.5 bg-zinc-900 border-b border-white/10 flex items-center justify-between cursor-grab">
         <div class="flex items-center gap-2">
           <button onclick="closeWin('win-terminal')" aria-label="Close" class="w-3 h-3 rounded-full bg-rose-500 hover:brightness-110"></button>
@@ -244,7 +245,7 @@
     </section>
 
     <!-- ================= WINDOW 3: CONTACT.APP ================= -->
-    <section id="win-contact" class="os-window closed rounded-2xl overflow-hidden flex flex-col" style="width: 410px; top: 75px; left: calc(50% - 140px); z-index: 22;">
+    <section id="win-contact" class="os-window closed rounded-2xl overflow-hidden flex flex-col" style="width: 420px; top: 70px; left: calc(50% - 150px); z-index: 22;">
       <div class="win-header h-10 px-3.5 bg-white/[0.04] border-b border-white/10 flex items-center justify-between cursor-grab">
         <div class="flex items-center gap-2">
           <button onclick="closeWin('win-contact')" aria-label="Close" class="w-3 h-3 rounded-full bg-rose-500 hover:brightness-110"></button>
@@ -258,41 +259,34 @@
       <div class="p-5 space-y-3 overflow-y-auto custom-scroll">
         <div>
           <h2 class="font-bn text-lg font-bold text-white">সাইট ডাউন হলেও ইনবক্স ওপেন! 📬</h2>
-          <p class="text-xs text-zinc-400 mt-0.5">Click to open or copy contact details directly.</p>
+          <p class="text-xs text-zinc-400 mt-0.5">Click to open directly or copy contact info.</p>
         </div>
-
         <div id="contactItems" class="space-y-2.5 pt-1"></div>
       </div>
     </section>
 
-    <!-- ================= WINDOW 4: BUBBLE POP GAME ================= -->
-    <section id="win-game" class="os-window closed rounded-2xl overflow-hidden flex flex-col" style="width: 360px; top: 65px; left: calc(50% - 180px); z-index: 23;">
+    <!-- ================= WINDOW 4: ARCADE HUB (9 GAMES) ================= -->
+    <section id="win-arcade" class="os-window closed rounded-2xl overflow-hidden flex flex-col" style="width: 440px; top: 45px; left: calc(50% - 210px); z-index: 23;">
       <div class="win-header h-10 px-3.5 bg-white/[0.04] border-b border-white/10 flex items-center justify-between cursor-grab">
         <div class="flex items-center gap-2">
-          <button onclick="closeWin('win-game')" aria-label="Close" class="w-3 h-3 rounded-full bg-rose-500 hover:brightness-110"></button>
+          <button onclick="closeWin('win-arcade')" aria-label="Close" class="w-3 h-3 rounded-full bg-rose-500 hover:brightness-110"></button>
           <span class="w-3 h-3 rounded-full bg-amber-400"></span>
           <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
         </div>
-        <span class="text-xs font-mono text-zinc-400">BubblePop.exe</span>
-        <span class="w-8"></span>
+        <span id="arcadeTitle" class="text-xs font-mono text-zinc-300">ArcadeHub.exe — 9 Games</span>
+        <button id="arcadeBackBtn" onclick="showArcadeMenu()" class="hidden text-[11px] font-bold px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-amber-300 transition">
+          ← All Games
+        </button>
       </div>
 
-      <div class="p-4 flex flex-col items-center">
-        <div class="w-full flex items-center justify-between text-xs mb-3">
-          <span class="font-bn font-semibold text-zinc-300">অপেক্ষা করতে বিরক্ত? ফাটান!</span>
-          <span class="font-mono bg-white/10 px-2.5 py-1 rounded-full text-amber-300" id="gameTimer">0.0s</span>
-        </div>
-
-        <div id="bubbleGrid" class="grid grid-cols-8 gap-1.5 w-full p-2.5 rounded-xl bg-black/40 border border-white/10"></div>
-
-        <div class="w-full flex items-center justify-between mt-3">
-          <span class="text-xs font-mono text-zinc-400">Popped: <strong id="popCount" class="text-white">0</strong>/48</span>
-          <button id="resetBubbles" type="button" class="px-3.5 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-500 text-xs font-bold text-white transition">
-            Reset
-          </button>
-        </div>
-        <p id="winBanner" class="font-bn text-xs font-bold text-emerald-400 mt-2 h-4 opacity-0 transition-opacity"></p>
+      <!-- Arcade Menu Grid -->
+      <div id="arcadeMenu" class="p-4 overflow-y-auto custom-scroll">
+        <p class="font-bn text-xs text-zinc-400 mb-3">অপেক্ষা করতে বিরক্ত? পছন্দের যেকোনো একটি গেম খেলুন:</p>
+        <div class="grid grid-cols-3 gap-2.5" id="gameGrid"></div>
       </div>
+
+      <!-- Active Game Container -->
+      <div id="arcadeStage" class="hidden p-4 overflow-y-auto custom-scroll flex-col items-center"></div>
     </section>
 
   </main>
@@ -303,13 +297,13 @@
       <button onclick="openWin('win-notice')" title="Notice.txt" class="dock-item w-11 h-11 rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-600 grid place-items-center text-xl shadow-md">📝</button>
       <button onclick="openWin('win-terminal')" title="Terminal" class="dock-item w-11 h-11 rounded-xl bg-zinc-900 border border-white/15 grid place-items-center text-base font-mono text-emerald-400 shadow-md">&gt;_</button>
       <button onclick="openWin('win-contact')" title="Contact.app" class="dock-item w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 grid place-items-center text-xl shadow-md">💬</button>
-      <button onclick="openWin('win-game')" title="BubblePop" class="dock-item w-11 h-11 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 grid place-items-center text-xl shadow-md">🫧</button>
+      <button onclick="openWin('win-arcade')" title="Arcade (9 Games)" class="dock-item w-11 h-11 rounded-xl bg-gradient-to-br from-amber-500 to-rose-600 grid place-items-center text-xl shadow-md">🎮</button>
     </div>
   </footer>
 
-  <!-- Toast Notification -->
+  <!-- Toast -->
   <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-zinc-900/95 border border-white/15 text-xs font-medium text-emerald-300 shadow-xl opacity-0 pointer-events-none transition-opacity z-50">
-    Copied to clipboard!
+    Copied!
   </div>
 
   <script>
@@ -317,22 +311,16 @@
     'use strict';
 
     /* =====================================================
-       1. REAL-TIME CLOCK
+       1. CLOCK & SYNTHETIC AUDIO
        ===================================================== */
     const clockEl = document.getElementById('clock');
-    function updateClock() {
-      const now = new Date();
-      clockEl.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    }
+    const updateClock = () => {
+      clockEl.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    };
     updateClock();
     setInterval(updateClock, 10000);
 
-    /* =====================================================
-       2. SYNTHETIC WEB AUDIO (SFX)
-       ===================================================== */
-    let actx = null;
-    let muted = false;
-
+    let actx = null, muted = false;
     function getAudio() {
       if (muted) return null;
       if (!actx) {
@@ -343,33 +331,22 @@
       return actx;
     }
 
-    function playClick() {
+    function playTone(freq = 750, endFreq = 1100, dur = 0.045, type = 'sine', vol = 0.07) {
       const c = getAudio(); if (!c) return;
       const t = c.currentTime;
-      const o = c.createOscillator();
-      const g = c.createGain();
-      o.type = 'sine';
-      o.frequency.setValueAtTime(750, t);
-      o.frequency.exponentialRampToValueAtTime(1100, t + 0.035);
-      g.gain.setValueAtTime(0.06, t);
-      g.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(freq, t);
+      o.frequency.exponentialRampToValueAtTime(endFreq, t + dur);
+      g.gain.setValueAtTime(vol, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur + 0.01);
       o.connect(g).connect(c.destination);
-      o.start(t); o.stop(t + 0.05);
+      o.start(t); o.stop(t + dur + 0.015);
     }
 
-    function playPop() {
-      const c = getAudio(); if (!c) return;
-      const t = c.currentTime;
-      const o = c.createOscillator();
-      const g = c.createGain();
-      o.type = 'triangle';
-      o.frequency.setValueAtTime(600 + Math.random() * 250, t);
-      o.frequency.exponentialRampToValueAtTime(95, t + 0.09);
-      g.gain.setValueAtTime(0.35, t);
-      g.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
-      o.connect(g).connect(c.destination);
-      o.start(t); o.stop(t + 0.11);
-    }
+    const playClick = () => playTone(750, 1100, 0.04, 'sine', 0.06);
+    const playScore = () => playTone(520, 980, 0.09, 'triangle', 0.12);
+    const playError = () => playTone(220, 110, 0.14, 'sawtooth', 0.09);
 
     document.getElementById('muteBtn').addEventListener('click', () => {
       muted = !muted;
@@ -379,36 +356,28 @@
     });
 
     /* =====================================================
-       3. WINDOW MANAGER (OPEN, CLOSE, FOCUS, DRAG)
+       2. WINDOW MANAGER
        ===================================================== */
     let topZ = 30;
-
-    window.focusWin = (el) => {
-      topZ++;
-      el.style.zIndex = topZ;
-    };
-
+    window.focusWin = (el) => { topZ++; el.style.zIndex = topZ; };
     window.openWin = (id) => {
       const el = document.getElementById(id);
       if (!el) return;
       el.classList.remove('closed');
       focusWin(el);
       playClick();
-      if (id === 'win-terminal') {
-        setTimeout(() => document.getElementById('termInput').focus(), 100);
-      }
+      if (id === 'win-terminal') setTimeout(() => document.getElementById('termInput').focus(), 100);
     };
-
     window.closeWin = (id) => {
       const el = document.getElementById(id);
       if (!el) return;
       el.classList.add('closed');
+      if (id === 'win-arcade') cleanupActiveGame();
       playClick();
     };
 
     document.querySelectorAll('.os-window').forEach((win) => {
       win.addEventListener('pointerdown', () => focusWin(win));
-
       const header = win.querySelector('.win-header');
       let dragging = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
 
@@ -416,21 +385,15 @@
         if (e.target.closest('button') || window.innerWidth < 640) return;
         dragging = true;
         win.classList.add('dragging');
-        startX = e.clientX;
-        startY = e.clientY;
-        origLeft = win.offsetLeft;
-        origTop = win.offsetTop;
+        startX = e.clientX; startY = e.clientY;
+        origLeft = win.offsetLeft; origTop = win.offsetTop;
         header.setPointerCapture(e.pointerId);
       });
-
       header.addEventListener('pointermove', (e) => {
         if (!dragging) return;
-        const dx = e.clientX - startX;
-        const dy = e.clientY - startY;
-        win.style.left = Math.max(0, origLeft + dx) + 'px';
-        win.style.top = Math.max(0, origTop + dy) + 'px';
+        win.style.left = Math.max(0, origLeft + (e.clientX - startX)) + 'px';
+        win.style.top = Math.max(0, origTop + (e.clientY - startY)) + 'px';
       });
-
       header.addEventListener('pointerup', () => {
         dragging = false;
         win.classList.remove('dragging');
@@ -438,7 +401,7 @@
     });
 
     /* =====================================================
-       4. INTERACTIVE TERMINAL
+       3. TERMINAL
        ===================================================== */
     const termForm = document.getElementById('termForm');
     const termInput = document.getElementById('termInput');
@@ -446,20 +409,16 @@
     const termBody = document.getElementById('termBody');
 
     const COMMANDS = {
-      help: () => `Available commands:
-  <span class="text-amber-300">about</span>    — Who is Rabbi?
-  <span class="text-amber-300">status</span>   — Current rebuild progress
-  <span class="text-amber-300">projects</span> — Upcoming featured builds
+      help: () => `Commands:
+  <span class="text-amber-300">about</span>    — About Rabbi
+  <span class="text-amber-300">status</span>   — Site rebuild status
+  <span class="text-amber-300">games</span>    — Open 9-in-1 Arcade Hub
   <span class="text-amber-300">contact</span>  — Open Contact.app
-  <span class="text-amber-300">game</span>     — Launch BubblePop.exe
-  <span class="text-amber-300">clear</span>    — Clear terminal output`,
-      about: () => `MD Rakibul Islam Rabbi — Web Developer, Android App Builder & Digital Creator based in Kushtia, BD.`,
-      status: () => `[██████████████████░░] 88% — Refactoring UI, adding live demos & browser utility tools.`,
-      projects: () => `1. AETHER — Android Download Manager
-2. RJ Network — Broadband ISP Digital Storefront
-3. Client-side Web Utility Suite (Coming Soon)`,
-      contact: () => { openWin('win-contact'); return 'Opening Contact.app...'; },
-      game: () => { openWin('win-game'); return 'Launching BubblePop.exe...'; }
+  <span class="text-amber-300">clear</span>    — Clear terminal`,
+      about: () => `MD Rakibul Islam Rabbi — Web Developer, Android App Builder & Digital Creator (Kushtia, BD).`,
+      status: () => `[██████████████████░░] 88% — Polishing UI, adding live demos & browser tools.`,
+      games: () => { openWin('win-arcade'); return 'Launching ArcadeHub.exe (9 Games)...'; },
+      contact: () => { openWin('win-contact'); return 'Opening Contact.app...'; }
     };
 
     termForm.addEventListener('submit', (e) => {
@@ -467,7 +426,6 @@
       const raw = termInput.value.trim();
       if (!raw) return;
       const cmd = raw.toLowerCase();
-
       const line = document.createElement('div');
       line.innerHTML = `<span class="text-violet-400 font-bold">$</span> <span class="text-zinc-200">${raw.replace(/</g, '&lt;')}</span>`;
       termOutput.appendChild(line);
@@ -480,18 +438,18 @@
         res.innerHTML = COMMANDS[cmd] ? COMMANDS[cmd]() : `Command not found: "${raw}". Type <span class="text-amber-300">help</span>.`;
         termOutput.appendChild(res);
       }
-
       termInput.value = '';
       termBody.scrollTop = termBody.scrollHeight;
       playClick();
     });
 
     /* =====================================================
-       5. CONTACT APP + ONE-CLICK COPY
+       4. CONTACT APP (UPDATED DETAILS)
        ===================================================== */
     const CONTACTS = [
       { label: 'Email', value: 'rakibulisalmrabbi.kh@gmail.com', href: 'mailto:rakibulisalmrabbi.kh@gmail.com', icon: '✉️' },
-      { label: 'WhatsApp', value: '+8801755776767', href: 'https://wa.me/8801755776767', icon: '📱' },
+      { label: 'WhatsApp', value: '01755776767', href: 'https://wa.me/8801755776767', icon: '💬' },
+      { label: 'Phone Call', value: '01755776767', href: 'tel:+8801755776767', icon: '📞' },
       { label: 'GitHub', value: 'github.com/rakibulislamrabbi24', href: 'https://github.com/rakibulislamrabbi24', icon: '💻' },
       { label: 'Facebook', value: 'fb.com/rakibulislamrabbi24', href: 'https://facebook.com/rakibulislamrabbi24', icon: '🌐' }
     ];
@@ -508,7 +466,7 @@
     const contactItems = document.getElementById('contactItems');
     CONTACTS.forEach((c) => {
       const row = document.createElement('div');
-      row.className = 'flex items-center justify-between gap-2 p-3 rounded-xl bg-white/[0.04] border border-white/10 hover:border-white/20 transition';
+      row.className = 'flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-white/20 transition';
       row.innerHTML = `
         <a href="${c.href}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 min-w-0 flex-1">
           <span class="w-9 h-9 rounded-lg bg-white/10 grid place-items-center text-base shrink-0">${c.icon}</span>
@@ -533,63 +491,607 @@
     });
 
     /* =====================================================
-       6. BUBBLE POP MINI-GAME WITH TIMER
+       5. ARCADE HUB (ALL 9 GAMES)
        ===================================================== */
-    const grid = document.getElementById('bubbleGrid');
-    const popCountEl = document.getElementById('popCount');
-    const timerEl = document.getElementById('gameTimer');
-    const winBanner = document.getElementById('winBanner');
-    const TOTAL_BUBBLES = 48;
-    let popped = 0, startTime = null, timerInt = null;
+    const GAMES = [
+      { id: 'reaction', name: 'Reaction Test', icon: '⚡', desc: 'Reflex speed' },
+      { id: 'memory',   name: 'Memory Flip',   icon: '🃏', desc: 'Match pairs' },
+      { id: 'snake',    name: 'Snake Game',    icon: '🐍', desc: 'Classic arcade' },
+      { id: 'ttt',      name: 'Tic-Tac-Toe',   icon: '❌', desc: 'You vs AI' },
+      { id: '2048',     name: '2048 Mini',     icon: '🔢', desc: '4x4 puzzle' },
+      { id: 'typing',   name: 'Typing Test',   icon: '⌨️', desc: 'Code WPM' },
+      { id: 'aim',      name: 'Aim Trainer',   icon: '🎯', desc: '15s targets' },
+      { id: 'clicker',  name: 'Code Clicker',  icon: '🍪', desc: 'Upgrades' },
+      { id: 'rps',      name: 'RPS vs AI',     icon: '✊', desc: 'Rock Paper...' }
+    ];
 
-    for (let i = 0; i < TOTAL_BUBBLES; i++) {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'bubble';
-      b.setAttribute('aria-label', `Bubble ${i + 1}`);
-      grid.appendChild(b);
-    }
+    const gameGrid = document.getElementById('gameGrid');
+    const arcadeMenu = document.getElementById('arcadeMenu');
+    const arcadeStage = document.getElementById('arcadeStage');
+    const arcadeTitle = document.getElementById('arcadeTitle');
+    const arcadeBackBtn = document.getElementById('arcadeBackBtn');
 
-    function popBubble(b) {
-      if (!b || !b.classList.contains('bubble') || b.classList.contains('popped')) return;
-      if (!startTime) {
-        startTime = performance.now();
-        timerInt = setInterval(() => {
-          timerEl.textContent = ((performance.now() - startTime) / 1000).toFixed(1) + 's';
-        }, 100);
-      }
-      b.classList.add('popped');
-      popped++;
-      popCountEl.textContent = popped;
-      playPop();
-
-      if (popped === TOTAL_BUBBLES) {
-        clearInterval(timerInt);
-        const finalTime = ((performance.now() - startTime) / 1000).toFixed(2);
-        winBanner.textContent = `🎉 দারুণ! মাত্র ${finalTime} সেকেন্ডে সব শেষ!`;
-        winBanner.style.opacity = '1';
+    let activeCleanup = null;
+    function cleanupActiveGame() {
+      if (typeof activeCleanup === 'function') {
+        activeCleanup();
+        activeCleanup = null;
       }
     }
 
-    grid.addEventListener('pointerdown', (e) => popBubble(e.target.closest('.bubble')));
-    grid.addEventListener('pointermove', (e) => {
-      if (e.buttons !== 1 && e.pointerType === 'mouse') return;
-      const el = document.elementFromPoint(e.clientX, e.clientY);
-      if (el && grid.contains(el)) popBubble(el.closest('.bubble'));
-    });
-
-    document.getElementById('resetBubbles').addEventListener('click', () => {
-      clearInterval(timerInt);
-      startTime = null;
-      popped = 0;
-      popCountEl.textContent = '0';
-      timerEl.textContent = '0.0s';
-      winBanner.style.opacity = '0';
-      Array.from(grid.children).forEach((b, i) => {
-        setTimeout(() => b.classList.remove('popped'), i * 5);
-      });
+    window.showArcadeMenu = () => {
+      cleanupActiveGame();
+      arcadeStage.classList.add('hidden');
+      arcadeStage.classList.remove('flex');
+      arcadeStage.innerHTML = '';
+      arcadeMenu.classList.remove('hidden');
+      arcadeBackBtn.classList.add('hidden');
+      arcadeTitle.textContent = 'ArcadeHub.exe — 9 Games';
       playClick();
+    };
+
+    GAMES.forEach((g) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'p-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 hover:border-violet-400/40 flex flex-col items-center text-center gap-1.5 transition group';
+      btn.innerHTML = `
+        <span class="text-2xl group-hover:scale-110 transition">${g.icon}</span>
+        <span class="text-xs font-bold text-white leading-tight">${g.name}</span>
+        <span class="text-[10px] text-zinc-400">${g.desc}</span>
+      `;
+      btn.onclick = () => launchGame(g);
+      gameGrid.appendChild(btn);
     });
+
+    function launchGame(game) {
+      cleanupActiveGame();
+      arcadeMenu.classList.add('hidden');
+      arcadeStage.classList.remove('hidden');
+      arcadeStage.classList.add('flex');
+      arcadeBackBtn.classList.remove('hidden');
+      arcadeTitle.textContent = `${game.icon} ${game.name}`;
+      playClick();
+
+      const runners = {
+        reaction: initReaction,
+        memory: initMemory,
+        snake: initSnake,
+        ttt: initTTT,
+        '2048': init2048,
+        typing: initTyping,
+        aim: initAim,
+        clicker: initClicker,
+        rps: initRPS
+      };
+      runners[game.id](arcadeStage);
+    }
+
+    /* ---------------- GAME 1: REACTION TIME TEST ---------------- */
+    function initReaction(root) {
+      let state = 'idle', timer = null, start = 0, best = null;
+      root.innerHTML = `
+        <div class="w-full flex justify-between text-xs font-mono mb-3">
+          <span class="text-zinc-400">Click when GREEN</span>
+          <span class="text-emerald-400">Best: <strong id="rxBest">--</strong></span>
+        </div>
+        <button id="rxBox" class="w-full h-52 rounded-2xl bg-violet-600/30 border border-violet-400/30 flex flex-col items-center justify-center p-4 text-center transition select-none">
+          <div id="rxMain" class="text-xl font-extrabold text-white">Tap to Start</div>
+          <div id="rxSub" class="text-xs text-zinc-300 mt-1">Test your reflex speed in ms</div>
+        </button>
+      `;
+      const box = root.querySelector('#rxBox');
+      const main = root.querySelector('#rxMain');
+      const sub = root.querySelector('#rxSub');
+      const bestEl = root.querySelector('#rxBest');
+
+      box.onclick = () => {
+        if (state === 'idle' || state === 'result') {
+          state = 'waiting';
+          box.className = 'w-full h-52 rounded-2xl bg-rose-600/80 border border-rose-400 flex flex-col items-center justify-center p-4 text-center transition';
+          main.textContent = 'Wait for Green...';
+          sub.textContent = 'Do not click yet!';
+          timer = setTimeout(() => {
+            state = 'ready';
+            start = performance.now();
+            box.className = 'w-full h-52 rounded-2xl bg-emerald-500 border border-emerald-300 flex flex-col items-center justify-center p-4 text-center transition';
+            main.textContent = 'CLICK NOW!';
+            sub.textContent = '';
+            playTone(880, 880, 0.05);
+          }, 1200 + Math.random() * 2300);
+        } else if (state === 'waiting') {
+          clearTimeout(timer);
+          state = 'result';
+          box.className = 'w-full h-52 rounded-2xl bg-amber-600/40 border border-amber-400/50 flex flex-col items-center justify-center p-4 text-center transition';
+          main.textContent = 'Too Soon! 😅';
+          sub.textContent = 'Tap to try again';
+          playError();
+        } else if (state === 'ready') {
+          const ms = Math.round(performance.now() - start);
+          state = 'result';
+          if (!best || ms < best) { best = ms; bestEl.textContent = best + ' ms'; }
+          box.className = 'w-full h-52 rounded-2xl bg-sky-600/30 border border-sky-400/40 flex flex-col items-center justify-center p-4 text-center transition';
+          main.textContent = `${ms} ms`;
+          sub.textContent = ms < 250 ? '🔥 Lightning fast! Tap to retry' : 'Tap to try again';
+          playScore();
+        }
+      };
+      activeCleanup = () => clearTimeout(timer);
+    }
+
+    /* ---------------- GAME 2: MEMORY CARD FLIP ---------------- */
+    function initMemory(root) {
+      const icons = ['🚀','⚡','💻','🎮','🔥','💎','🤖','🌟'];
+      let deck = [...icons, ...icons].sort(() => Math.random() - 0.5);
+      let flipped = [], matched = 0, moves = 0, lock = false;
+
+      root.innerHTML = `
+        <div class="w-full flex justify-between items-center text-xs font-mono mb-3">
+          <span>Moves: <strong id="memMoves" class="text-white">0</strong></span>
+          <button id="memReset" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-zinc-200">Shuffle</button>
+        </div>
+        <div id="memGrid" class="grid grid-cols-4 gap-2 w-full max-w-[290px]"></div>
+        <div id="memMsg" class="text-xs font-bold text-emerald-400 mt-3 h-4"></div>
+      `;
+      const grid = root.querySelector('#memGrid');
+      const movesEl = root.querySelector('#memMoves');
+      const msgEl = root.querySelector('#memMsg');
+
+      function render() {
+        grid.innerHTML = '';
+        deck.forEach((ico, idx) => {
+          const btn = document.createElement('button');
+          btn.className = 'mem-card rounded-xl bg-white/10 border border-white/15 text-xl grid place-items-center hover:bg-white/15';
+          btn.innerHTML = `<span class="opacity-0 transition-opacity">${ico}</span>`;
+          btn.onclick = () => {
+            if (lock || btn.classList.contains('flipped') || btn.classList.contains('matched')) return;
+            btn.classList.add('flipped');
+            btn.firstChild.classList.remove('opacity-0');
+            flipped.push({ btn, ico });
+            playClick();
+
+            if (flipped.length === 2) {
+              moves++;
+              movesEl.textContent = moves;
+              lock = true;
+              const [a, b] = flipped;
+              if (a.ico === b.ico) {
+                a.btn.classList.add('matched');
+                b.btn.classList.add('matched');
+                flipped = []; lock = false; matched += 2;
+                playScore();
+                if (matched === deck.length) msgEl.textContent = `🎉 Won in ${moves} moves!`;
+              } else {
+                setTimeout(() => {
+                  a.btn.classList.remove('flipped'); a.btn.firstChild.classList.add('opacity-0');
+                  b.btn.classList.remove('flipped'); b.btn.firstChild.classList.add('opacity-0');
+                  flipped = []; lock = false;
+                }, 650);
+              }
+            }
+          };
+          grid.appendChild(btn);
+        });
+      }
+      root.querySelector('#memReset').onclick = () => {
+        deck = [...icons, ...icons].sort(() => Math.random() - 0.5);
+        flipped = []; matched = 0; moves = 0; lock = false;
+        movesEl.textContent = '0'; msgEl.textContent = '';
+        render(); playClick();
+      };
+      render();
+    }
+
+    /* ---------------- GAME 3: SNAKE GAME ---------------- */
+    function initSnake(root) {
+      root.innerHTML = `
+        <div class="w-full flex justify-between items-center text-xs font-mono mb-2">
+          <span>Score: <strong id="snkScore" class="text-emerald-400">0</strong></span>
+          <button id="snkRestart" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-zinc-200">Restart</button>
+        </div>
+        <canvas id="snkCanvas" width="260" height="260" class="rounded-xl bg-black/70 border border-white/15"></canvas>
+        <div class="grid grid-cols-3 gap-1.5 mt-2.5 w-36 sm:hidden">
+          <div></div><button data-dir="0,-1" class="p-2 rounded bg-white/10 text-center">⬆️</button><div></div>
+          <button data-dir="-1,0" class="p-2 rounded bg-white/10 text-center">⬅️</button>
+          <button data-dir="0,1" class="p-2 rounded bg-white/10 text-center">⬇️</button>
+          <button data-dir="1,0" class="p-2 rounded bg-white/10 text-center">➡️</button>
+        </div>
+        <div class="hidden sm:block text-[10px] text-zinc-400 mt-2 font-mono">Use Arrow Keys or WASD</div>
+      `;
+      const canvas = root.querySelector('#snkCanvas');
+      const ctx = canvas.getContext('2d');
+      const scoreEl = root.querySelector('#snkScore');
+      const GRID = 13, CELL = 20;
+      let snake, dir, nextDir, food, score, dead, loop;
+
+      function reset() {
+        snake = [{x:6,y:6},{x:5,y:6},{x:4,y:6}];
+        dir = {x:1,y:0}; nextDir = {x:1,y:0};
+        score = 0; dead = false; scoreEl.textContent = '0';
+        spawnFood();
+      }
+      function spawnFood() {
+        do {
+          food = { x: Math.floor(Math.random()*GRID), y: Math.floor(Math.random()*GRID) };
+        } while (snake.some(s => s.x === food.x && s.y === food.y));
+      }
+      function step() {
+        if (dead) return;
+        dir = nextDir;
+        const head = { x: (snake[0].x + dir.x + GRID) % GRID, y: (snake[0].y + dir.y + GRID) % GRID };
+        if (snake.some(s => s.x === head.x && s.y === head.y)) {
+          dead = true; playError(); draw(); return;
+        }
+        snake.unshift(head);
+        if (head.x === food.x && head.y === food.y) {
+          score += 10; scoreEl.textContent = score; playScore(); spawnFood();
+        } else {
+          snake.pop();
+        }
+        draw();
+      }
+      function draw() {
+        ctx.fillStyle = '#09090b'; ctx.fillRect(0, 0, 260, 260);
+        ctx.fillStyle = '#f43f5e';
+        ctx.beginPath(); ctx.arc(food.x*CELL + 10, food.y*CELL + 10, 7, 0, Math.PI*2); ctx.fill();
+        snake.forEach((s, i) => {
+          ctx.fillStyle = i === 0 ? '#34d399' : '#10b981';
+          ctx.fillRect(s.x*CELL + 1, s.y*CELL + 1, CELL - 2, CELL - 2);
+        });
+        if (dead) {
+          ctx.fillStyle = 'rgba(0,0,0,0.7)'; ctx.fillRect(0,0,260,260);
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('Game Over! Score: ' + score, 130, 135);
+        }
+      }
+      function setDir(nx, ny) {
+        if (nx !== -dir.x || ny !== -dir.y) nextDir = { x: nx, y: ny };
+      }
+      const onKey = (e) => {
+        if (['ArrowUp','w','W'].includes(e.key)) { e.preventDefault(); setDir(0,-1); }
+        else if (['ArrowDown','s','S'].includes(e.key)) { e.preventDefault(); setDir(0,1); }
+        else if (['ArrowLeft','a','A'].includes(e.key)) { e.preventDefault(); setDir(-1,0); }
+        else if (['ArrowRight','d','D'].includes(e.key)) { e.preventDefault(); setDir(1,0); }
+      };
+      window.addEventListener('keydown', onKey);
+      root.querySelectorAll('[data-dir]').forEach(b => {
+        b.onclick = () => { const [x,y] = b.dataset.dir.split(',').map(Number); setDir(x,y); };
+      });
+      root.querySelector('#snkRestart').onclick = () => { reset(); draw(); playClick(); };
+      reset(); draw();
+      loop = setInterval(step, 145);
+      activeCleanup = () => { clearInterval(loop); window.removeEventListener('keydown', onKey); };
+    }
+
+    /* ---------------- GAME 4: TIC-TAC-TOE (VS AI) ---------------- */
+    function initTTT(root) {
+      let board = Array(9).fill(''), over = false;
+      const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+      root.innerHTML = `
+        <div class="w-full flex justify-between items-center text-xs font-mono mb-3">
+          <span id="tttStatus" class="text-zinc-300">Your Turn (X)</span>
+          <button id="tttReset" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20">Reset</button>
+        </div>
+        <div id="tttGrid" class="grid grid-cols-3 gap-2 w-60"></div>
+      `;
+      const grid = root.querySelector('#tttGrid');
+      const status = root.querySelector('#tttStatus');
+      const checkWin = (b, p) => wins.some(w => w.every(i => b[i] === p));
+
+      function aiMove() {
+        if (over) return;
+        const empty = board.map((v,i) => v === '' ? i : null).filter(v => v !== null);
+        if (!empty.length) return;
+        // Try winning or blocking move
+        let move = null;
+        for (const p of ['O', 'X']) {
+          for (const i of empty) {
+            const copy = [...board]; copy[i] = p;
+            if (checkWin(copy, p)) { move = i; break; }
+          }
+          if (move !== null) break;
+        }
+        if (move === null) move = empty.includes(4) ? 4 : empty[Math.floor(Math.random()*empty.length)];
+        board[move] = 'O';
+        render();
+        if (checkWin(board, 'O')) { status.textContent = '🤖 AI Wins!'; over = true; playError(); }
+        else if (!board.includes('')) { status.textContent = '🤝 Draw!'; over = true; }
+        else status.textContent = 'Your Turn (X)';
+      }
+
+      function render() {
+        grid.innerHTML = '';
+        board.forEach((val, i) => {
+          const cell = document.createElement('button');
+          cell.className = 'h-18 aspect-square rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-2xl font-extrabold grid place-items-center ' + (val === 'X' ? 'text-violet-400' : 'text-amber-400');
+          cell.textContent = val;
+          cell.onclick = () => {
+            if (over || board[i]) return;
+            board[i] = 'X'; playClick(); render();
+            if (checkWin(board, 'X')) { status.textContent = '🎉 You Win!'; over = true; playScore(); }
+            else if (!board.includes('')) { status.textContent = '🤝 Draw!'; over = true; }
+            else { status.textContent = 'AI thinking...'; setTimeout(aiMove, 260); }
+          };
+          grid.appendChild(cell);
+        });
+      }
+      root.querySelector('#tttReset').onclick = () => { board = Array(9).fill(''); over = false; status.textContent = 'Your Turn (X)'; render(); playClick(); };
+      render();
+    }
+
+    /* ---------------- GAME 5: 2048 MINI ---------------- */
+    function init2048(root) {
+      let grid = Array(16).fill(0), score = 0;
+      const colors = {
+        0:'bg-white/5 text-transparent', 2:'bg-zinc-800 text-zinc-100', 4:'bg-zinc-700 text-white',
+        8:'bg-amber-600/80 text-white', 16:'bg-orange-600 text-white', 32:'bg-rose-600 text-white',
+        64:'bg-pink-600 text-white', 128:'bg-violet-600 text-white', 256:'bg-indigo-600 text-white',
+        512:'bg-sky-500 text-white', 1024:'bg-teal-500 text-white', 2048:'bg-emerald-500 text-white'
+      };
+      root.innerHTML = `
+        <div class="w-full flex justify-between items-center text-xs font-mono mb-2.5">
+          <span>Score: <strong id="sc2048" class="text-amber-300">0</strong></span>
+          <button id="rst2048" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20">New Game</button>
+        </div>
+        <div id="bd2048" class="grid grid-cols-4 gap-2 w-64 p-2 rounded-xl bg-black/50 border border-white/10"></div>
+        <div class="flex gap-2 mt-2.5 sm:hidden">
+          <button data-mv="L" class="px-3 py-1.5 rounded bg-white/10">⬅️</button>
+          <button data-mv="U" class="px-3 py-1.5 rounded bg-white/10">⬆️</button>
+          <button data-mv="D" class="px-3 py-1.5 rounded bg-white/10">⬇️</button>
+          <button data-mv="R" class="px-3 py-1.5 rounded bg-white/10">➡️</button>
+        </div>
+        <div class="hidden sm:block text-[10px] text-zinc-400 mt-2 font-mono">Use Arrow Keys to slide tiles</div>
+      `;
+      const bd = root.querySelector('#bd2048'), sc = root.querySelector('#sc2048');
+
+      function addTile() {
+        const empty = grid.map((v,i)=>v===0?i:null).filter(v=>v!==null);
+        if (empty.length) grid[empty[Math.floor(Math.random()*empty.length)]] = Math.random()<0.9?2:4;
+      }
+      function slideRow(row) {
+        let arr = row.filter(v => v);
+        for (let i = 0; i < arr.length - 1; i++) {
+          if (arr[i] === arr[i+1]) { arr[i] *= 2; score += arr[i]; arr.splice(i+1, 1); }
+        }
+        while (arr.length < 4) arr.push(0);
+        return arr;
+      }
+      function move(dir) {
+        const prev = grid.join(',');
+        for (let r = 0; r < 4; r++) {
+          let line = [];
+          for (let c = 0; c < 4; c++) {
+            const idx = (dir==='L'||dir==='R') ? r*4+c : c*4+r;
+            line.push(grid[idx]);
+          }
+          if (dir==='R'||dir==='D') line.reverse();
+          line = slideRow(line);
+          if (dir==='R'||dir==='D') line.reverse();
+          for (let c = 0; c < 4; c++) {
+            const idx = (dir==='L'||dir==='R') ? r*4+c : c*4+r;
+            grid[idx] = line[c];
+          }
+        }
+        if (grid.join(',') !== prev) { addTile(); playClick(); render(); }
+      }
+      function render() {
+        sc.textContent = score;
+        bd.innerHTML = grid.map(v => `<div class="tile-2048 text-sm ${colors[v]||'bg-emerald-500 text-white'}">${v||''}</div>`).join('');
+      }
+      const onKey = (e) => {
+        if (e.key==='ArrowLeft') { e.preventDefault(); move('L'); }
+        else if (e.key==='ArrowRight') { e.preventDefault(); move('R'); }
+        else if (e.key==='ArrowUp') { e.preventDefault(); move('U'); }
+        else if (e.key==='ArrowDown') { e.preventDefault(); move('D'); }
+      };
+      window.addEventListener('keydown', onKey);
+      root.querySelectorAll('[data-mv]').forEach(b => b.onclick = () => move(b.dataset.mv));
+      root.querySelector('#rst2048').onclick = () => { grid = Array(16).fill(0); score = 0; addTile(); addTile(); render(); playClick(); };
+      addTile(); addTile(); render();
+      activeCleanup = () => window.removeEventListener('keydown', onKey);
+    }
+
+    /* ---------------- GAME 6: TYPING SPEED TEST ---------------- */
+    function initTyping(root) {
+      const snippets = [
+        'git commit -m "refactor portfolio ui"',
+        'const rabbi = { role: "Developer", status: "Building" };',
+        'npm run build && firebase deploy --only hosting',
+        'function makeItFast(code) { return code.trim(); }'
+      ];
+      let target = '', start = null;
+      root.innerHTML = `
+        <div class="w-full space-y-3">
+          <div class="flex justify-between text-xs font-mono">
+            <span class="text-zinc-400">Type the snippet below:</span>
+            <span id="wpmOut" class="text-emerald-400 font-bold">0 WPM</span>
+          </div>
+          <div id="typTarget" class="p-3 rounded-xl bg-black/60 border border-white/10 font-mono text-xs text-amber-300 select-all leading-relaxed"></div>
+          <input id="typInput" type="text" autocomplete="off" spellcheck="false" placeholder="Start typing here..." class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/15 font-mono text-xs text-white outline-none focus:border-violet-400" />
+          <div class="flex justify-between items-center">
+            <span id="typMsg" class="text-xs text-emerald-400 font-semibold"></span>
+            <button id="typNext" class="px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-500 text-xs font-bold">New Snippet</button>
+          </div>
+        </div>
+      `;
+      const tEl = root.querySelector('#typTarget'), inp = root.querySelector('#typInput');
+      const wpmEl = root.querySelector('#wpmOut'), msgEl = root.querySelector('#typMsg');
+
+      function load() {
+        target = snippets[Math.floor(Math.random()*snippets.length)];
+        tEl.textContent = target; inp.value = ''; start = null; wpmEl.textContent = '0 WPM'; msgEl.textContent = '';
+        setTimeout(() => inp.focus(), 50);
+      }
+      inp.oninput = () => {
+        if (!start) start = performance.now();
+        const val = inp.value;
+        const mins = (performance.now() - start) / 60000;
+        const wpm = mins > 0 ? Math.round((val.length / 5) / mins) : 0;
+        wpmEl.textContent = `${wpm} WPM`;
+        if (val === target) {
+          msgEl.textContent = `🎉 Completed at ${wpm} WPM!`;
+          playScore();
+        } else if (!target.startsWith(val)) {
+          inp.classList.add('border-rose-500');
+        } else {
+          inp.classList.remove('border-rose-500');
+        }
+      };
+      root.querySelector('#typNext').onclick = () => { load(); playClick(); };
+      load();
+    }
+
+    /* ---------------- GAME 7: AIM TRAINER ---------------- */
+    function initAim(root) {
+      let score = 0, timeLeft = 15, timer = null, playing = false;
+      root.innerHTML = `
+        <div class="w-full flex justify-between text-xs font-mono mb-2.5">
+          <span>Hits: <strong id="aimHits" class="text-emerald-400">0</strong></span>
+          <span>Time: <strong id="aimTime" class="text-amber-300">15s</strong></span>
+        </div>
+        <div id="aimArena" class="relative w-full h-56 rounded-2xl bg-black/60 border border-white/15 overflow-hidden grid place-items-center">
+          <button id="aimStart" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-bold text-white shadow-lg">Start 15s Challenge 🎯</button>
+        </div>
+      `;
+      const arena = root.querySelector('#aimArena');
+      const hitsEl = root.querySelector('#aimHits'), timeEl = root.querySelector('#aimTime');
+
+      function spawnTarget() {
+        arena.innerHTML = '';
+        const dot = document.createElement('button');
+        dot.className = 'absolute w-9 h-9 rounded-full bg-gradient-to-br from-rose-400 to-red-600 border-2 border-white shadow-lg active:scale-90 transition-transform';
+        const maxX = arena.clientWidth - 42;
+        const maxY = arena.clientHeight - 42;
+        dot.style.left = Math.max(6, Math.random() * maxX) + 'px';
+        dot.style.top = Math.max(6, Math.random() * maxY) + 'px';
+        dot.onpointerdown = (e) => {
+          e.stopPropagation();
+          if (!playing) return;
+          score++; hitsEl.textContent = score; playScore(); spawnTarget();
+        };
+        arena.appendChild(dot);
+      }
+
+      function startGame() {
+        score = 0; timeLeft = 15; playing = true;
+        hitsEl.textContent = '0'; timeEl.textContent = '15s';
+        spawnTarget();
+        timer = setInterval(() => {
+          timeLeft--;
+          timeEl.textContent = timeLeft + 's';
+          if (timeLeft <= 0) {
+            clearInterval(timer); playing = false;
+            arena.innerHTML = `
+              <div class="text-center space-y-2">
+                <div class="text-lg font-extrabold text-white">🎯 ${score} Targets Hit!</div>
+                <button id="aimRetry" class="px-4 py-1.5 rounded-lg bg-violet-600 text-xs font-bold">Play Again</button>
+              </div>
+            `;
+            arena.querySelector('#aimRetry').onclick = startGame;
+          }
+        }, 1000);
+      }
+      root.querySelector('#aimStart').onclick = startGame;
+      activeCleanup = () => clearInterval(timer);
+    }
+
+    /* ---------------- GAME 8: CODE CLICKER (UPGRADES) ---------------- */
+    function initClicker(root) {
+      let lines = 0, perClick = 1, autoSec = 0;
+      let costClick = 15, costAuto = 40;
+      root.innerHTML = `
+        <div class="w-full text-center space-y-3">
+          <div>
+            <div class="text-2xl font-extrabold font-mono text-emerald-400"><span id="clkLines">0</span> Lines</div>
+            <div class="text-[11px] text-zinc-400 font-mono">+<span id="clkPer">1</span>/click • <span id="clkAuto">0</span>/sec</div>
+          </div>
+          <button id="clkBtn" class="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-600 border-4 border-white/20 shadow-xl active:scale-90 transition grid place-items-center text-3xl">
+            💻
+          </button>
+          <div class="grid grid-cols-2 gap-2 pt-1 text-left">
+            <button id="upgClick" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 transition">
+              <div class="text-xs font-bold text-white">⚡ Fast Keyboard</div>
+              <div class="text-[10px] text-amber-300 font-mono">Cost: <span id="cClick">15</span> lines</div>
+            </button>
+            <button id="upgAuto" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 transition">
+              <div class="text-xs font-bold text-white">🤖 AI Copilot</div>
+              <div class="text-[10px] text-amber-300 font-mono">Cost: <span id="cAuto">40</span> lines</div>
+            </button>
+          </div>
+        </div>
+      `;
+      const lEl = root.querySelector('#clkLines'), pEl = root.querySelector('#clkPer'), aEl = root.querySelector('#clkAuto');
+      const ccEl = root.querySelector('#cClick'), caEl = root.querySelector('#cAuto');
+
+      function sync() {
+        lEl.textContent = lines; pEl.textContent = perClick; aEl.textContent = autoSec;
+        ccEl.textContent = costClick; caEl.textContent = costAuto;
+      }
+      root.querySelector('#clkBtn').onclick = () => { lines += perClick; playClick(); sync(); };
+      root.querySelector('#upgClick').onclick = () => {
+        if (lines >= costClick) { lines -= costClick; perClick++; costClick = Math.round(costClick * 1.6); playScore(); sync(); }
+        else playError();
+      };
+      root.querySelector('#upgAuto').onclick = () => {
+        if (lines >= costAuto) { lines -= costAuto; autoSec += 2; costAuto = Math.round(costAuto * 1.7); playScore(); sync(); }
+        else playError();
+      };
+      const intv = setInterval(() => { if (autoSec > 0) { lines += autoSec; sync(); } }, 1000);
+      activeCleanup = () => clearInterval(intv);
+    }
+
+    /* ---------------- GAME 9: ROCK PAPER SCISSORS (VS AI) ---------------- */
+    function initRPS(root) {
+      let win = 0, loss = 0, draw = 0;
+      const choices = [
+        { id: 'rock', icon: '✊', label: 'Rock' },
+        { id: 'paper', icon: '✋', label: 'Paper' },
+        { id: 'scissors', icon: '✌️', label: 'Scissors' }
+      ];
+      root.innerHTML = `
+        <div class="w-full text-center space-y-4">
+          <div class="flex justify-around text-xs font-mono bg-white/5 p-2 rounded-xl">
+            <span class="text-emerald-400">Win: <strong id="rpsW">0</strong></span>
+            <span class="text-zinc-400">Draw: <strong id="rpsD">0</strong></span>
+            <span class="text-rose-400">Loss: <strong id="rpsL">0</strong></span>
+          </div>
+          <div id="rpsArena" class="py-4 rounded-2xl bg-black/50 border border-white/10">
+            <div class="text-3xl mb-1" id="rpsVs">🧑 vs 🤖</div>
+            <div class="text-xs font-bold text-zinc-300" id="rpsResult">Choose your move below!</div>
+          </div>
+          <div class="grid grid-cols-3 gap-2.5">
+            ${choices.map(c => `
+              <button data-rps="${c.id}" class="p-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 flex flex-col items-center gap-1 transition active:scale-95">
+                <span class="text-2xl">${c.icon}</span>
+                <span class="text-[11px] font-bold">${c.label}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      const vsEl = root.querySelector('#rpsVs'), resEl = root.querySelector('#rpsResult');
+      root.querySelectorAll('[data-rps]').forEach(btn => {
+        btn.onclick = () => {
+          const user = choices.find(c => c.id === btn.dataset.rps);
+          const ai = choices[Math.floor(Math.random() * 3)];
+          vsEl.textContent = `${user.icon}  vs  ${ai.icon}`;
+          if (user.id === ai.id) {
+            draw++; resEl.textContent = "It's a Draw! 🤝"; resEl.className = 'text-xs font-bold text-amber-300'; playClick();
+          } else if (
+            (user.id === 'rock' && ai.id === 'scissors') ||
+            (user.id === 'paper' && ai.id === 'rock') ||
+            (user.id === 'scissors' && ai.id === 'paper')
+          ) {
+            win++; resEl.textContent = 'You Win! 🎉'; resEl.className = 'text-xs font-bold text-emerald-400'; playScore();
+          } else {
+            loss++; resEl.textContent = 'AI Wins! 🤖'; resEl.className = 'text-xs font-bold text-rose-400'; playError();
+          }
+          root.querySelector('#rpsW').textContent = win;
+          root.querySelector('#rpsD').textContent = draw;
+          root.querySelector('#rpsL').textContent = loss;
+        };
+      });
+    }
+
   })();
   </script>
 </body>
